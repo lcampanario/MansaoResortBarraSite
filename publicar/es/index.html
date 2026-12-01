@@ -284,6 +284,11 @@ dialog.lb::backdrop { background: rgba(5, 14, 16, 0.88); }
 .lb-bar .btns { display: flex; gap: 8px; }
 .lb-bar button { font: 600 0.95rem var(--font-body); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #f1f7f5; cursor: pointer; }
 
+dialog.vd { border: 0; padding: 0; background: transparent; overflow: visible; }
+dialog.vd::backdrop { background: rgba(5, 14, 16, 0.9); }
+dialog.vd iframe { display: block; border: 0; border-radius: 8px; background: #000; width: min(1100px, 94vw, calc(80vh * 16 / 9)); aspect-ratio: 16 / 9; }
+dialog.vd.short iframe { width: min(94vw, calc(82vh * 9 / 16)); aspect-ratio: 9 / 16; }
+dialog.vd .lb-bar { justify-content: flex-end; margin-top: 10px; }
 
 /* videos */
 .vids { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
@@ -601,6 +606,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </div>
   </dialog>
+  <dialog class="lb vd" id="vd" aria-label="Video">
+    <div id="vd-box"></div>
+    <div class="lb-bar"><button type="button" id="vd-close">Cerrar video</button></div>
+  </dialog>
 
 
 
@@ -703,6 +712,10 @@ const EMBED = true;
 const HERO_VIDEOS = [["l9EhkqodiNU",""],["i-mIrcQnSzE","short"],["Ds8qPha64ZA",""]];
 const VIDEOS = [["O5fubqvAvmc",""],["_GOjVrVM9LU","short"],["_vhrd3m9S8Y",""]];
 const FALLBACK = ["../images/capa.jpg", "../images/spa.jpg", "../images/lazer-gourmet.jpg", "../images/campo.jpg", "../images/lazer-spa.jpg", "../images/galeria/solarium-4.jpg"];
+const vd = document.getElementById("vd"), vdBox = document.getElementById("vd-box");
+vd.addEventListener("close", () => { vdBox.innerHTML = ""; });
+vd.addEventListener("click", e => { if (e.target === vd) vd.close(); });
+document.getElementById("vd-close").addEventListener("click", () => vd.close());
 const renderVids = (el, list, start) => list.forEach(([id, kind], j) => {
   const i = start + j;
   const box = document.createElement("div");
@@ -713,9 +726,12 @@ const renderVids = (el, list, start) => list.forEach(([id, kind], j) => {
   const poster = box.querySelector("img");
   // sem acesso às miniaturas do YouTube (ex.: na prévia), usa uma foto da casa
   poster.addEventListener("error", () => { if (poster.dataset.fb) { poster.hidden = true; return; } poster.dataset.fb = "1"; poster.src = FALLBACK[i]; });
+  // abre o vídeo grande numa janela sobre a página (com tela cheia e controles do YouTube)
   if (EMBED) box.querySelector("a").addEventListener("click", e => {
     e.preventDefault();
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    vd.classList.toggle("short", kind === "short");
+    vdBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    vd.showModal();
   });
   el.appendChild(box);
 });

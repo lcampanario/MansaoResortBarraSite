@@ -277,6 +277,8 @@ T = [
 ('<p class="eyebrow">Vídeos</p>', '<p class="eyebrow">Videos</p>', '<p class="eyebrow">Videos</p>'),
 ('<h2>Veja a casa em movimento</h2>', '<h2>See the house in motion</h2>', '<h2>Vea la casa en movimiento</h2>'),
 ('<p class="lede">Um passeio pela piscina, pelo campo e pelos ambientes internos, gravado na própria casa.</p>', '<p class="lede">A walk through the pool, the pitch and the indoor rooms, filmed at the house itself.</p>', '<p class="lede">Un recorrido por la piscina, la cancha y los ambientes interiores, grabado en la propia casa.</p>'),
+('<button type="button" id="vd-close">Fechar vídeo</button>', '<button type="button" id="vd-close">Close video</button>', '<button type="button" id="vd-close">Cerrar video</button>'),
+('aria-label="Vídeo"', 'aria-label="Video"', 'aria-label="Video"'),
 ('aria-label="Vídeos"', 'aria-label="Videos"', 'aria-label="Videos"'),
 ('"Assistir ao vídeo "', '"Watch video "', '"Ver video "'),
 # ---- calendar
