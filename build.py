@@ -85,10 +85,6 @@ T = [
 ('<li><b>7,5</b> banheiros</li>', '<li><b>7.5</b> bathrooms</li>', '<li><b>7,5</b> baños</li>'),
 ('<li><b>8</b> vagas</li>', '<li><b>8</b> parking spaces</li>', '<li><b>8</b> cocheras</li>'),
 ('<li><b>5,0</b> no Airbnb</li>', '<li><b>5.0</b> on Airbnb</li>', '<li><b>5,0</b> en Airbnb</li>'),
-('alt="Área da piscina da Mansão Resort Barra"', 'alt="Pool area at Mansão Resort Barra"', 'alt="Área de la piscina de Mansão Resort Barra"'),
-('<figcaption>piscina e área externa</figcaption>', '<figcaption>pool and outdoor area</figcaption>', '<figcaption>piscina y área exterior</figcaption>'),
-('alt="Spa aquecido para 8 pessoas"', 'alt="Heated spa for 8 people"', 'alt="Spa climatizado para 8 personas"'),
-('<figcaption>spa aquecido</figcaption>', '<figcaption>heated spa</figcaption>', '<figcaption>spa climatizado</figcaption>'),
 ('alt="Campo de futebol sintético de 280 m²"', 'alt="280 m² synthetic football pitch"', 'alt="Cancha de fútbol sintética de 280 m²"'),
 ('<figcaption>campo de futebol</figcaption>', '<figcaption>football pitch</figcaption>', '<figcaption>cancha de fútbol</figcaption>'),
 # ---- distances
@@ -281,6 +277,7 @@ T = [
 ('<p class="eyebrow">Vídeos</p>', '<p class="eyebrow">Videos</p>', '<p class="eyebrow">Videos</p>'),
 ('<h2>Veja a casa em movimento</h2>', '<h2>See the house in motion</h2>', '<h2>Vea la casa en movimiento</h2>'),
 ('<p class="lede">Um passeio pela piscina, pelo campo e pelos ambientes internos, gravado na própria casa.</p>', '<p class="lede">A walk through the pool, the pitch and the indoor rooms, filmed at the house itself.</p>', '<p class="lede">Un recorrido por la piscina, la cancha y los ambientes interiores, grabado en la propia casa.</p>'),
+('aria-label="Vídeos"', 'aria-label="Videos"', 'aria-label="Videos"'),
 ('"Assistir ao vídeo "', '"Watch video "', '"Ver video "'),
 # ---- calendar
 ('aria-label="Calendário de disponibilidade"', 'aria-label="Availability calendar"', 'aria-label="Calendario de disponibilidad"'),

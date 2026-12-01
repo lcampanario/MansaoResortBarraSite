@@ -287,6 +287,13 @@ dialog.lb::backdrop { background: rgba(5, 14, 16, 0.88); }
 .vid .play svg { width: 22px; height: 22px; }
 .vid a:hover .play { filter: brightness(1.06); }
 @media (max-width: 760px) { .vid, .vid--main { grid-column: span 12; } .vid--short { grid-column: span 12; aspect-ratio: 9 / 16; max-width: 340px; width: 100%; justify-self: center; } }
+.vids.vgrid { grid-template-columns: 1fr .63fr; gap: 10px; }
+.vids.vgrid .vid { grid-column: 1; aspect-ratio: 16 / 9; max-width: none; justify-self: stretch; }
+.vids.vgrid .vid--short { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; }
+.vgrid .play { padding: 8px 14px 8px 10px; font-size: .88rem; }
+.vgrid .vid--short .pl { display: none; }
+.vgrid .vid--short .play { padding: 10px; }
+@media (max-width: 560px) { .vgrid .pl { display: none; } .vgrid .play { padding: 10px; } }
 
 
 /* availability calendar */
@@ -367,11 +374,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <li><b>5,0</b> no Airbnb</li>
         </ul>
       </div>
-      <div class="hero-photos">
-        <figure class="ph" style="margin:0"><img src="images/capa.jpg" alt="Área da piscina da Mansão Resort Barra" loading="eager"><figcaption>piscina e área externa</figcaption></figure>
-        <figure class="ph" style="margin:0"><img src="images/spa.jpg" alt="Spa aquecido para 8 pessoas" loading="lazy"><figcaption>spa aquecido</figcaption></figure>
-        <figure class="ph" style="margin:0"><img src="images/lazer-gourmet.jpg" alt="Lounge com piscina e espaço gourmet ao fundo" loading="lazy"><figcaption>espaço gourmet</figcaption></figure>
-      </div>
+      <div class="vids vgrid hero-vids" id="hero-vids" aria-label="Vídeos"></div>
     </div>
   </section>
 
@@ -438,7 +441,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h2>Veja a casa em movimento</h2>
         <p class="lede">Um passeio pela piscina, pelo campo e pelos ambientes internos, gravado na própria casa.</p>
       </div>
-      <div class="vids" id="vids"></div>
+      <div class="vids vgrid" id="vids" style="max-width:900px"></div>
     </div>
   </section>
 
@@ -684,15 +687,17 @@ lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e
 
 // Vídeos do YouTube. EMBED = true no site publicado (toca na página); a prévia abre o YouTube em outra aba.
 const EMBED = false;
-const VIDEOS = [["l9EhkqodiNU","main"],["_GOjVrVM9LU","short"],["O5fubqvAvmc",""],["Ds8qPha64ZA",""],["_vhrd3m9S8Y",""]];
-const FALLBACK = ["images/capa.jpg", "images/lazer-spa.jpg", "images/galeria/salajantar1.jpg", "images/campo.jpg", "images/galeria/solarium-4.jpg"];
-const vids = document.getElementById("vids");
-VIDEOS.forEach(([id, kind], i) => {
+// capa: os três primeiros; seção de vídeos: os demais
+const HERO_VIDEOS = [["l9EhkqodiNU",""],["rtfG11aUafw","short"],["Ds8qPha64ZA",""]];
+const VIDEOS = [["O5fubqvAvmc",""],["_GOjVrVM9LU","short"],["_vhrd3m9S8Y",""]];
+const FALLBACK = ["images/capa.jpg", "images/spa.jpg", "images/lazer-gourmet.jpg", "images/campo.jpg", "images/lazer-spa.jpg", "images/galeria/solarium-4.jpg"];
+const renderVids = (el, list, start) => list.forEach(([id, kind], j) => {
+  const i = start + j;
   const box = document.createElement("div");
   box.className = "vid" + (kind ? " vid--" + kind : "");
   const url = kind === "short" ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
   const label = "Assistir ao vídeo " + (i + 1);
-  box.innerHTML = `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".15"/><path d="M9.5 7.5v9l7-4.5z" fill="currentColor"/></svg>${label}</span></a>`;
+  box.innerHTML = `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="${start ? "lazy" : "eager"}"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".15"/><path d="M9.5 7.5v9l7-4.5z" fill="currentColor"/></svg><span class="pl">${label}</span></span></a>`;
   const poster = box.querySelector("img");
   // sem acesso às miniaturas do YouTube (ex.: na prévia), usa uma foto da casa
   poster.addEventListener("error", () => { if (poster.dataset.fb) { poster.hidden = true; return; } poster.dataset.fb = "1"; poster.src = FALLBACK[i]; });
@@ -700,8 +705,10 @@ VIDEOS.forEach(([id, kind], i) => {
     e.preventDefault();
     box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
-  vids.appendChild(box);
+  el.appendChild(box);
 });
+renderVids(document.getElementById("hero-vids"), HERO_VIDEOS, 0);
+renderVids(document.getElementById("vids"), VIDEOS, HERO_VIDEOS.length);
 
 // Carrossel de fotos de cada anúncio (as legendas vêm da galeria)
 const CAR = {
